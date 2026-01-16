@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>整合實戰：進階動畫按鈕</title>
+
+  <style>
+    /* --- CSS 綜合樣式區 --- */
+
+    /* 1. 背景動態漸層動畫設定 */
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    /* 2. 載入與內容容器設計 */
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 350px;
+    }
+
+    /* 3. 進度條樣式 */
+    .progress-container {
+      width: 100%;
+      background-color: #eee;
+      border-radius: 20px;
+      margin: 20px 0;
+      height: 30px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background-color: #3498db;
+      transition: width 0.1s linear;
+    }
+
+    /* 4. 【重點】你提供的按鈕模板樣式整合 */
+    .button {
+      display: none;
+      /* 初始隱藏，載入完才顯示 */
+      vertical-align: middle;
+      /* 垂直對齊設定 */
+      border-radius: 4px;
+      /* 四角微圓 */
+      background-color: #f4511e;
+      /* 經典橘紅色背景 */
+      border: none;
+      /* 去除邊框 */
+      color: #FFFFFF;
+      /* 文字白色 */
+      text-align: center;
+      /* 文字置中 */
+      font-size: 24px;
+      /* 字體大小 */
+      padding: 15px;
+      /* 按鈕內距 */
+      width: 220px;
+      /* 按鈕寬度 */
+      cursor: pointer;
+      /* 滑鼠手勢 */
+      transition: all 0.5s;
+      /* 所有的屬性變化都在 0.5 秒內完成 */
+      margin: 20px auto;
+      /* 置中對齊 */
+    }
+
+    /* 按鈕內的文字容器 */
+    .button span {
+      display: inline-block;
+      /* 轉為區塊以進行位移 */
+      position: relative;
+      /* 作為箭頭的定位基準 */
+      transition: 0.5s;
+      /* 位移動畫時間 */
+    }
+
+    /* 製作隱藏的箭頭符號 » */
+    .button span:after {
+      content: '\00bb';
+      /* CSS 編碼：雙右箭頭 */
+      position: absolute;
+      /* 絕對定位 */
+      opacity: 0;
+      /* 初始透明不可見 */
+      top: 0;
+      /* 置頂對齊 */
+      right: -20px;
+      /* 初始藏在右側外面 */
+      transition: 0.5s;
+      /* 出現動畫時間 */
+    }
+
+    /* 滑鼠移上去時：文字向左閃避 */
+    .button:hover span {
+      padding-right: 25px;
+    }
+
+    /* 滑鼠移上去時：箭頭從透明變現身，並移入按鈕內 */
+    .button:hover span:after {
+      opacity: 1;
+      right: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <div id="loading-area">
+      <h2 id="status">系統啟動中...</h2>
+      <h1 id="number">0%</h1>
+      <div class="progress-container">
+        <div id="bar" class="progress-bar"></div>
+      </div>
+    </div>
+
+    
+
+    <button id="final-btn" class="button" onclick="location.reload()">
+      <span>點我重啟 </span>
+    </button>
+    <!-- 超連結 -->
+    <a href="https://www.w3schools.com/css" target="_self">進入 CSS 學習</a>
+  </div>
+
+  <script> /* --- JavaScript 邏輯構成 --- */
+    let val = 0; // 進度初值
+    const bar = document.getElementById('bar'); // 獲取進度條
+    const num = document.getElementById('number'); // 獲取數字顯示
+    const btn = document.getElementById('final-btn'); // 獲取按鈕
+    const loadArea = document.getElementById('loading-area'); // 獲取載入區
+
+    // 定時計時器
+    const timer = setInterval(() => {
+      if (val >= 100) { // 滿 100% 時
+        clearInterval(timer); // 停掉計時器
+        num.innerText = "100%"; // 確保顯示 100
+        bar.style.width = "100%"; // 確保條滿
+
+        // 載入完成的動作
+        setTimeout(() => {
+          loadArea.style.display = "none"; // 隱藏進度條區域
+          btn.style.display = "inline-block"; // 顯示你的精美按鈕
+        }, 500);
+      } else {
+        val += 2; // 每次加 2%
+        num.innerText = val + "%"; // 更新文字
+        bar.style.width = val + "%"; // 更新寬度
+      }
+    }, 50); // 每 0.05 秒跑一次
+  </script>
+
+</body>
+
+</html>
